@@ -75,7 +75,7 @@ You need to create a file named "Caddyfile" (it does not have a file ending).
 
 Here is a template for the content of the Caddyfile:
 
-```json
+```
 [Domain for the Azure Container Group] {
     reverse_proxy localhost:8075
 }
@@ -83,7 +83,7 @@ Here is a template for the content of the Caddyfile:
 
 Here is an example using the ***Azure DNS label***
 
-```json
+```
 example-osb.westeurope.azurecontainer.io {
     reverse_proxy localhost:8075
 }
@@ -128,12 +128,12 @@ properties:
           cpu: 1.0
           memoryInGB: 1.5
       volumeMounts:
-			- name: data
-				mountPath: /data
-			- name: config
-				mountPath: /config
-			- name: caddy-config
-				mountPath: /etc/caddy
+	- name: data
+	  mountPath: /data
+	- name: config
+	  mountPath: /config
+	- name: caddy-config
+	  mountPath: /etc/caddy
   - name: genericosb              # re-name the container if needed. Beaware of the Azure constrains for the container name
     properties:
       image: ghcr.io/meshcloud/unipipe-service-broker:v1.0.10
@@ -164,8 +164,8 @@ properties:
   volumes:
   - secret:
       Caddyfile:                  # here you enter the base64 string of the Caddyfile
-		name: caddy-config
-	- name: data
+    name: caddy-config
+  - name: data
     azureFile:
       sharename: acishare
       storageAccountName: osbstorage
