@@ -32,7 +32,7 @@ az storage account create \
     --name osbstorage \
     --location westeurope \
     --sku Standard_LRS \
-		--subscription subscriptionId
+    --subscription subscriptionId
 # 1.) you can also choose other options for the sku
 # https://docs.microsoft.com/en-us/rest/api/storagerp/srp_sku_types
 # 2.) only lowercase and number can be used for the name
@@ -44,7 +44,7 @@ az storage account create \
 az storage share create \
   --name acishare \
   --account-name osbstorage \
-	--subscription subscriptionId
+  --subscription subscriptionId
 ```
 
 You need the following 3 information for your deployment file configuration (next section of this guide):
