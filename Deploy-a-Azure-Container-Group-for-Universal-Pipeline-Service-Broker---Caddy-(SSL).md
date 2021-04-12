@@ -273,7 +273,7 @@ az container create --file [deploymentYAML] --resource-group [resourceGroupName]
 
 If you update you catalog please be aware that the unipipe-osb container does periodically pull the new catalog.yml from your git repo. Restarting the osb container will force an immediate refresh of the catalog.yml.
 
-NOTE: Please be aware that caddy's automatic certificate provisioning is limited to 5 certificates per week → this limits the re-start as well as the stop and start of the container (and container group) to max. 5 times.
+NOTE: Please be aware that caddy's automatic certificate provisioning (if no persistent storage is configured) is limited to 5 certificates per week → this limits the re-start as well as the stop and start of the container (and container group) to max. 5 times.
 
 # Further references:
 
