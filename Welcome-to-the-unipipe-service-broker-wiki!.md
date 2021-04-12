@@ -1,6 +1,3 @@
-# Welcome to the unipipe-service-broker wiki!
-
-
 # UniPipe Service Broker
 
 A universal service broker to connect CI/CD pipelines with platforms that speak [OSB API](https://www.openservicebrokerapi.org/).
