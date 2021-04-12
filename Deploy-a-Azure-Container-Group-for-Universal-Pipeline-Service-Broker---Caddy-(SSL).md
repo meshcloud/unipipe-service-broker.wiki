@@ -128,12 +128,12 @@ properties:
           cpu: 1.0
           memoryInGB: 1.5
       volumeMounts:
-	- name: data
-	  mountPath: /data
-	- name: config
-	  mountPath: /config
-	- name: caddy-config
-	  mountPath: /etc/caddy
+        - name: data
+          mountPath: /data
+        - name: config
+          mountPath: /config
+        - name: caddy-config
+          mountPath: /etc/caddy
   - name: genericosb              # re-name the container if needed. Beaware of the Azure constrains for the container name
     properties:
       image: ghcr.io/meshcloud/unipipe-service-broker:v1.0.10
@@ -236,7 +236,7 @@ properties:
   - secret:
       Caddyfile: "ABC123="
     name: caddy-config
-	- name: config
+  - name: config
     azureFile:
       sharename: acishare
       storageAccountName: osbstorage
