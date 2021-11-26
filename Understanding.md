@@ -1,4 +1,4 @@
-# The UniPipe universe
+# Understanding the UniPipe universe
 
 The following picture shows how the different pits and pieces fit together and allow you to offer services on a marketplace with UniPipe service broker.
 
