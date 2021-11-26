@@ -66,7 +66,7 @@ Good job! You are now ready to jump into developing your first UniPipe Service B
 
 # Your first UniPipe Service Broker pipeline using GitHub actions
 
-We are going to use example files provided by `unipip generate` to generate a GitHub actions pipeline that acts on commits by UniPipe.
+We are going to use example files provided by `unipipe generate` to generate a GitHub actions pipeline that acts on commits by UniPipe.
 
 Define a pipeline that acts on any commit
 ```sh
