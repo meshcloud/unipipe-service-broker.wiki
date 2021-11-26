@@ -96,3 +96,269 @@ Build and deploy using the manifest file from above:
 # Deploy it to CF
 cf push -f cf-manifest.yml 
 ```
+
+# How to manually deploy a Azure Container Group for UniPipe Service Broker + Caddy (SSL)
+
+You need to prepare the following:
+
+- an Azure subscription where UniPipe is deployed to
+- a git repository where your `catalog.yml` and service instances will be stored
+- a defined `catalog.yml`
+
+Use the provided guide by Microsoft for deploying a TLS side container using nginx, If you provide your own SSL certificates. (https://docs.microsoft.com/en-us/azure/container-instances/container-instances-container-group-ssl)
+
+
+Login into your Azure CLI to prepare your following resources in your Azure Subscription.
+
+Create a Resource Group in you Azure subscription
+
+```yaml
+az group create --location westeurope --resource-group rs-osb-azure --tags {OSB} --subscription subscriptionId
+```
+
+Create a Storage Account in your resource group
+
+```yaml
+# Create the storage account with the paraz login --allow-no-subscriptionsameters
+az storage account create \
+    --resource-group rs-osb-azure \
+    --name osbstorage \
+    --location westeurope \
+    --sku Standard_LRS \
+    --subscription subscriptionId
+# 1.) you can also choose other options for the sku
+# https://docs.microsoft.com/en-us/rest/api/storagerp/srp_sku_types
+# 2.) only lowercase and number can be used for the name
+```
+
+Create a shared file in the Storage Account
+
+```yaml
+az storage share create \
+  --name acishare \
+  --account-name osbstorage \
+  --subscription subscriptionId
+```
+
+You need the following 3 information for your deployment file configuration (next section of this guide):
+
+- storage-account name: in the above example it would be "osbstorage"
+- share name: in the above example it would be the name used for the creation of the shared file "acishare"
+- Storage account key: use the following command to get the Storage Account key:
+
+    ```bash
+    az storage account keys list \
+    	--resource-group rs-osb-azure \
+    	--subscription subscriptionId \
+    	--account-name osbstorage --query "[0].value" --output tsv
+    ```
+
+    copy the output which will be used later.
+
+Create the deployment files. Two files are need to deploy the Azure Container Group
+
+- the deployment YAML file which defines your Container Group
+- Caddyfile, the caddy configuration for the https reverse proxy
+
+1. Caddy
+You need to create a file named `Caddyfile` - it must not have a file ending.
+
+Here is a template for the content of the `Caddyfile`:
+
+```
+[Domain for the Azure Container Group] {
+    reverse_proxy localhost:8075
+}
+```
+
+Here is an example using the ***Azure DNS label***
+
+```
+example-osb.westeurope.azurecontainer.io {
+    reverse_proxy localhost:8075
+}
+```
+
+*Note: You must ensure that the Azure DNS label is not already used by another resource. You can check by creating an Azure Container Instance. Skip everything and go straight to the Network Tab and enter a DNS Label.*  
+
+You can also use your own DNS entry if you want.
+
+You need to get the base64 string of the file, i.e. by executing the following command: 
+
+```bash
+base64 [pathToFile]
+```
+
+For the example Caddyfile it looks like this:
+
+```bash
+base64 Caddyfile                                                                                                                          [20/11/6|12:32]
+output:
+ABC123=
+```
+
+2. Deployment YAML file
+
+Here is an template of the deployment YAML file: 
+
+```yaml
+api-version: 2019-12-01
+location: westeurope
+name: gneric-osb-with-ssl         # configure a name for your azure container group
+properties:
+  containers:
+  - name: caddy                   # re-name the container if needed. Beaware of the Azure constrains for the container name 
+    properties:
+      image: registry.hub.docker.com/library/caddy
+      ports:
+      - port: 443
+        protocol: TCP
+      resources:
+        requests:                 # you can sepc the container resource according your need
+          cpu: 1.0
+          memoryInGB: 1.5
+      volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: config
+          mountPath: /config
+        - name: caddy-config
+          mountPath: /etc/caddy
+  - name: unipipeservicebroker              # re-name the container if needed. Beaware of the Azure constrains for the container name
+    properties:
+      image: ghcr.io/meshcloud/unipipe-service-broker:v1.0.10
+      ports:
+        - port: 8075
+          protocol: TCP
+      resources:                  # you can sepc the container resource according your need
+        requests:
+          cpu: 1.0
+          memoryInGB: 1.5
+      environmentVariables:       # configure the unipipe service broker environment variables accordingly to your setup. you can delete not needed parts
+        - name: GIT_REMOTE
+          secureValue:
+        - name: GIT_REMOTE_BRANCH
+          secureValue:                  
+        - name: GIT_LOCAL_PATH
+          secureValue:
+        - name: GIT_SSH_KEY
+          secureValue:
+        - name: GIT_USERNAME
+          secureValue:
+        - name: GIT_PASSWORD
+          secureValue:
+        - name: APP_BASIC_AUTH_USERNAME
+          secureValue:
+        - name: APP_BASIC_AUTH_PASSWORD
+          secureValue:
+  volumes:
+  - secret:
+      Caddyfile:
+    name: caddy-config
+  - name: data
+    azureFile:
+      sharename: acishare
+      storageAccountName: osbstorage
+      storageAccountKey: <Storage account key>
+  - name: config
+    azureFile:
+      sharename: acishare
+      storageAccountName: osbstorage
+      storageAccountKey: <Storage account key>  
+  ipAddress:
+    ports:
+    - port: 443
+      protocol: TCP
+    type: Public
+    dnsNameLabel: example-osb     # only use this if you use the Azure DNS Label, otherwiese delete this line. Azure will add the i.e. westeurope.azurecontainer.io part while deploying the Azure Container Group
+  osType: Linux
+tags: null
+type: Microsoft.ContainerInstance/containerGroups
+```
+
+For further information regarding the `environmentVariables` for the UniPipe service broker visit [https://github.com/meshcloud/unipipe-sevice-broker](https://github.com/meshcloud/unipipe-sevice-broker)
+
+Here is an example of a working deployment file (secrets are left empty for security reasons 😉):
+
+```yaml
+api-version: 2019-12-01
+location: westeurope
+name: unipipe-service-broker-with-ssl
+properties:
+  containers:
+  - name: caddy
+    properties:
+      image: registry.hub.docker.com/library/caddy
+      ports:
+      - port: 443
+        protocol: TCP
+      resources:
+        requests:
+          cpu: 1.0
+          memoryInGB: 1.5
+      volumeMounts:
+      - name: caddy-config
+        mountPath: /etc/caddy
+  - name: genericosb
+    properties:
+      image: ghcr.io/meshcloud/unipipe-service-broker:v1.0.10
+      ports:
+        - port: 8075
+          protocol: TCP
+      resources:
+        requests:
+          cpu: 1.0
+          memoryInGB: 1.5
+      environmentVariables:
+        - name: GIT_REMOTE
+          secureValue:
+        - name: GIT_REMOTE_BRANCH
+          secureValue:
+        - name: GIT_USERNAME
+          secureValue: 
+        - name: GIT_PASSWORD
+          secureValue: 
+        - name: APP_BASIC_AUTH_USERNAME
+          secureValue: 
+        - name: APP_BASIC_AUTH_PASSWORD
+          secureValue: 
+  volumes:
+  - secret:
+      Caddyfile: "ABC123="
+    name: caddy-config
+  - name: config
+    azureFile:
+      sharename: acishare
+      storageAccountName: osbstorage
+      storageAccountKey: <Storage account key>  
+  ipAddress:
+    ports:
+    - port: 443
+      protocol: TCP
+    type: Public
+    dnsNameLabel: example-osb
+  osType: Linux
+tags: null
+type: Microsoft.ContainerInstance/containerGroups
+```
+
+secureValue will ensure that the environment variables are not visible in the properties of the Azure ACS container
+
+# Deploy to Azure
+
+Login into the AZ CLI:
+
+```bash
+az login
+# your browser will open and you need to login into Azure Portal
+```
+
+Execute the following command for the AZ CLI:
+
+```bash
+az container create --file [deploymentYAML] --resource-group [resourceGroupName] --subscription [subscriptionId]
+```
+
+# Follow ups:
+
+NOTE: Please be aware that caddy's automatic certificate provisioning (if no persistent storage is configured) is limited to 5 certificates per week → this limits the re-start as well as the stop and start of the container (and container group) to max. 5 times.
