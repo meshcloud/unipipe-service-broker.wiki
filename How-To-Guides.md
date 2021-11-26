@@ -36,7 +36,7 @@ The recommended method is using terraform scripts created by unipipe generate:
 - [Azure](how-to-deploy-unipipe-service-broker-on-azure-with-terraform)
 - [GCP]()
 
-# How to deploy UniPipe Service Broker on Azure with terraform
+## How to deploy UniPipe Service Broker on Azure with terraform
 
 Use `unipipe` cli to generate a deployment.
 ```sh
@@ -54,7 +54,7 @@ Grant write access on the git instance repository to this SSH key.
 - For a git repository hosted on GitLab, add the SSH key as a "Deploy Key". Follow the [official GitLab Docs](https://docs.gitlab.com/ee/user/project/deploy_keys/#how-to-enable-deploy-keys) for this.
 - For a git repository hosted on a different platform, consult the documentation of the platform provider.
 
-# How to run UniPipe Service Broker using Docker
+## How to run UniPipe Service Broker using Docker
 
 We publish unipipe-service-broker container images to GitHub Container Registry
 [here](https://github.com/orgs/meshcloud/packages/container/unipipe-service-broker/versions).
@@ -76,7 +76,7 @@ Run the container with configuration passed as environment variables.
 > changes to the local git repository are persisted in case the application
 > terminates unexpectedly or restarts.
 
-# How to deploy UniPipe Service Broker to Cloud Foundry
+## How to deploy UniPipe Service Broker to Cloud Foundry
 
 Configure a Manifest file like this:
 
@@ -102,7 +102,7 @@ Build and deploy using the manifest file from above:
 cf push -f cf-manifest.yml 
 ```
 
-# How to manually deploy a Azure Container Group for UniPipe Service Broker + Caddy (SSL)
+## How to manually deploy a Azure Container Group for UniPipe Service Broker + Caddy (SSL)
 
 You need to prepare the following:
 
