@@ -5,11 +5,11 @@ The following picture shows how the different pits and pieces fit together and a
 ![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/assets/OSB-Graphic-03.png "Service Broker interactions")
 
 The `unipipe` cli is not shown in the picture, but is an essential tool in any service owners toolkit.
-It is the swiss army knife in the UniPipe universe. Use it to:
-- [Deploy UniPipe Service Broker on Azure](How-To-Guides#how-to-deploy-unipipe-service-broker-on-azure-with-terraform)
-- [Create a service catalog](Tutorial#your-first-service-catalog-for-unipipe-service-broker)
-- [Transform instance.yml files](Tutorial#working-with-instance.yml-files-using-unipipe-transform)
-
+It is the swiss army knife in the UniPipe universe. Use it to...
+- [Deploy UniPipe Service Broker](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#-how-to-deploy-unipipe-service-broker)
+- [Create a service catalog](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker)
+- [Transform instance.yml files](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#%EF%B8%8F-working-with-instanceyml-files-using-unipipe-transform)
+- ... And a lot more!
 
 # Understanding the service broker implementation
 
