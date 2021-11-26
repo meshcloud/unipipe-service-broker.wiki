@@ -344,21 +344,10 @@ type: Microsoft.ContainerInstance/containerGroups
 
 secureValue will ensure that the environment variables are not visible in the properties of the Azure ACS container
 
-# Deploy to Azure
-
-Login into the AZ CLI:
-
-```bash
-az login
-# your browser will open and you need to login into Azure Portal
-```
-
-Execute the following command for the AZ CLI:
+Deploy the container group by executing the following command for the AZ CLI:
 
 ```bash
 az container create --file [deploymentYAML] --resource-group [resourceGroupName] --subscription [subscriptionId]
 ```
-
-# Follow ups:
 
 NOTE: Please be aware that caddy's automatic certificate provisioning (if no persistent storage is configured) is limited to 5 certificates per week → this limits the re-start as well as the stop and start of the container (and container group) to max. 5 times.
