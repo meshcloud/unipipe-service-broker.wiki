@@ -2,7 +2,7 @@
 
 The following picture shows how the different pits and pieces fit together and allow you to offer services on a marketplace with UniPipe service broker.
 
-![A marketplace that integrates with a Service Broker](assets/OSB-Graphic-03.png "Service Broker interactions")
+![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/assets/OSB-Graphic-03.png "Service Broker interactions")
 
 The `unipipe` cli is not shown in the picture, but is an essential tool in any service owners toolkit.
 It is the swiss army knife in the UniPipe universe. Use it to:
