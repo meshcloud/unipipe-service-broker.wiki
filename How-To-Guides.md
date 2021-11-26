@@ -32,8 +32,9 @@ Use the builtin `unipipe upgrade` command to switch to a particular official ver
 
 Given that UniPipe Service Broker is simply a docker container that can run anywhere, there are many different ways to deploy it. 
 
-The recommended method is using terraform scripts created by unipipe generate:
-- [Azure or GCP](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-on-azure-with-terraform)
+The recommended method is using terraform scripts created by unipipe generate. This is currently supported for:
+- [Azure](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
+- [GCP](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
 
 ## Deploy UniPipe Service Broker with terraform
 
