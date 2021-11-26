@@ -7,7 +7,7 @@ Example implementations of pipelines are found in the `example/` directory. A co
 
 Below is the reference documentation for ways to interact with UniPipe Service Broker.
 
-## Git commit messages
+## git commit messages
 
 Git commit messages by UniPipe service broker will always start with `OSB API:`.
 UniPipe service broker writes the following git commit messages, depending on the event:
@@ -23,7 +23,7 @@ UniPipe service broker writes the following git commit messages, depending on th
 
 > Reading git commits of UniPipe service broker is useful for registering that some service or service binding is (de)provisioned.
 
-## Git Repository structure
+## git repository structure
 
 The repository that stores the state of instances, bindings and the catalog is called instance git repository.
 UniPipe service broker expects the following structure:
