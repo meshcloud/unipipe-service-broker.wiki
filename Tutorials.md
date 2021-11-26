@@ -18,7 +18,7 @@ The service broker fetches the `catalog.yml` and makes it available under `https
 Well done! With this setup you can advertise your service to any platform that speaks Open Service Broker API. 
 
 Register your service broker with a platform of your choice to explore your catalog on the platform.
-- [meshstack](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker)
+- [meshStack](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker)
 - [Cloud Foundry](https://docs.cloudfoundry.org/services/managing-service-brokers.html#register-broker)
 - [Kubernetes](https://kubernetes.io/docs/concepts/extend-kubernetes/service-catalog/)
 
