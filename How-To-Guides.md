@@ -35,7 +35,7 @@ Given that UniPipe Service Broker is simply a docker container that can run anyw
 The recommended method is using terraform scripts created by unipipe generate:
 - [Azure or GCP](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-on-azure-with-terraform)
 
-## Deploy UniPipe Service Broker on Azure or GCP with terraform
+## Deploy UniPipe Service Broker with terraform
 
 Use `unipipe` cli to generate a deployment.
 ```sh
