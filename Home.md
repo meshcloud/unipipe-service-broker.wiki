@@ -6,7 +6,7 @@ This is where you can find resources for your journey with UniPipe.
 
 For getting started hands-on follow the [Tutorials](Tutorials).
 
-# Wiki structure
+# 📚 Wiki structure
 
 Besides [Tutorials](Tutorials) you might want to consult other parts of the wiki later in your journey:
 - [How-To Guides](How-To-Guides) for instructions on solving specific challenges
