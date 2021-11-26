@@ -1,5 +1,5 @@
 # Tutorial: Your first service catalog for UniPipe Service Broker
-After you have [deployed UniPipe Service Broker](#how-to-deploy-unipipe-service-broker-on-azure-with-terraform), it's time to define a [catalog.yml](#catalog-yml) that UniPipe can advertise to Platforms.
+After you have [deployed UniPipe Service Broker](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#how-to-deploy-unipipe-service-broker-on-azure-with-terraform), it's time to define a [catalog.yml](#catalog-yml) that UniPipe can advertise to Platforms.
 
 We are going to use an example file provided by `unipipe generate` to generate a catalog with an example service offering.
 
