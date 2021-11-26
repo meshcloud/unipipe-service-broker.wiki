@@ -1,4 +1,4 @@
-# How to install unipipe cli
+# 🕹️ How to install unipipe cli
 
 Run the command below depending on your operating system.
 
@@ -28,6 +28,13 @@ deno install --unstable --allow-read --allow-write --allow-env --allow-net --all
 
 Use the builtin `unipipe upgrade` command to switch to a particular official version of the cli.
 
+# 🚢 How to deploy UniPipe Service Broker
+
+Given that UniPipe Service Broker is simply a docker container that can run anywhere, there are many different ways to deploy it. 
+
+The recommended method is using terraform scripts created by unipipe generate:
+- [Azure](how-to-deploy-unipipe-service-broker-on-azure-with-terraform)
+- [GCP]()
 
 # How to deploy UniPipe Service Broker on Azure with terraform
 
@@ -46,8 +53,6 @@ Grant write access on the git instance repository to this SSH key.
 - For a git repository hosted on GitHub, add the SSH key as a "Deploy Key". Follow the [official GitHub Docs](https://docs.github.com/en/developers/overview/managing-deploy-keys#setup-2) for this.
 - For a git repository hosted on GitLab, add the SSH key as a "Deploy Key". Follow the [official GitLab Docs](https://docs.gitlab.com/ee/user/project/deploy_keys/#how-to-enable-deploy-keys) for this.
 - For a git repository hosted on a different platform, consult the documentation of the platform provider.
-
-
 
 # How to run UniPipe Service Broker using Docker
 
