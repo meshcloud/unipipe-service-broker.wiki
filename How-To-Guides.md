@@ -49,7 +49,7 @@ Grant write access on the git instance repository to this SSH key.
 
 
 
-## How to run UniPipe Service Broker using Docker
+# How to run UniPipe Service Broker using Docker
 
 We publish unipipe-service-broker container images to GitHub Container Registry
 [here](https://github.com/orgs/meshcloud/packages/container/unipipe-service-broker/versions).
@@ -71,7 +71,7 @@ Run the container with configuration passed as environment variables.
 > changes to the local git repository are persisted in case the application
 > terminates unexpectedly or restarts.
 
-## How to deploy UniPipe Service Broker to Cloud Foundry
+# How to deploy UniPipe Service Broker to Cloud Foundry
 
 Configure a Manifest file like this:
 
