@@ -23,7 +23,7 @@ UniPipe service broker writes the following git commit messages, depending on th
 
 > Reading git commits of UniPipe service broker is useful for registering that some service or service binding is (de)provisioned.
 
-## Instance Git Repo structure
+## Git Repository structure
 
 The repository that stores the state of instances, bindings and the catalog is called instance git repository.
 UniPipe service broker expects the following structure:
