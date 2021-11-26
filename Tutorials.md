@@ -2,7 +2,7 @@ The tutorials on this page are the ideal place to get started on your service ow
 
 Have fun!
 
-# Your first service catalog for UniPipe Service Broker
+# 📒 Your first service catalog for UniPipe Service Broker
 After you have [deployed UniPipe Service Broker](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#how-to-deploy-unipipe-service-broker-on-azure-with-terraform), it's time to define a [catalog.yml](#catalog-yml) that UniPipe can advertise to Platforms.
 
 We are going to use an example file provided by `unipipe generate` to generate a catalog with an example service offering.
@@ -26,7 +26,7 @@ Once you order your first instance, an [instance.yml](#instance-yml) file will a
 
 > In the next tutorial, you will learn how `unipipe transform` allows you to process [instance.yml](#instance-yml) files.
 
-# Working with instance.yml files using unipipe transform
+# 🗃️ Working with instance.yml files using unipipe transform
 After you have [created your first catalog](#tutorial--your-first-service-catalog-for-unipipe-service-broker) and ordered a first instance, it's time to figure out how the CI/CD pipeline will work with [instance.yml](#instance-yml) files.
 
 We are going to use an example file provided by `unipipe generate` to generate a registry of handlers that we then use in `unipipe transform` on our example service offering. The advantage here is, that we can later use the same commands in our CI/CD pipeline to manage new instances without parsing YAML.
@@ -64,7 +64,7 @@ If any instances are found that match the service definition id, the above comma
 
 Good job! You are now ready to jump into developing your first UniPipe Service Broker pipeline.
 
-# Your first UniPipe Service Broker pipeline using GitHub actions
+# ⚙️ Your first UniPipe Service Broker pipeline using GitHub actions
 
 We are going to use example files provided by `unipipe generate` to generate a GitHub actions pipeline that acts on commits by UniPipe.
 
