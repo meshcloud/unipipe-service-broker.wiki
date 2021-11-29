@@ -2,7 +2,7 @@ The tutorials on this page are the ideal place to get started on your service ow
 
 Have fun!
 
-You'll need unipipe cli installed to follow the instructions on this page.[🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
+You'll need unipipe cli installed to follow the instructions on this page. [🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
 
 # 📒 Your first service catalog for UniPipe Service Broker
 Start by deploying UniPipe Service Broker as described in the [How To Guides section](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#-how-to-deploy-unipipe-service-broker).
