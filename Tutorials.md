@@ -28,7 +28,7 @@ Register your service broker with a platform of your choice to explore your cata
 
 Once you order your first instance, an [instance.yml](#instance-yml) file will appear in the instance git repository. This is the file that your CI/CD pipeline will get all information it needs to manage the service instance.
 
-> In the next tutorial, you will learn how `unipipe transform` allows you to process [instance.yml](#instance-yml) files.
+> In the next tutorial, you will learn how `unipipe transform` allows you to process [instance.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#instanceyml) files.
 
 # 🗃️ Working with instance.yml files using unipipe transform
 After you have [created your first catalog](#tutorial--your-first-service-catalog-for-unipipe-service-broker) and ordered a first instance, it's time to figure out how the CI/CD pipeline will work with [instance.yml](#instance-yml) files.
