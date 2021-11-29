@@ -7,7 +7,7 @@ Have fun!
 # 📒 Your first service catalog for UniPipe Service Broker
 Start by deploying UniPipe Service Broker as described in the [How To Guides section](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#-how-to-deploy-unipipe-service-broker).
 
-After you have deployed UniPipe Service Broker, it's time to define a [catalog.yml](#catalog-yml) that UniPipe can advertise to Platforms.
+After you have deployed UniPipe Service Broker, it's time to define a [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml) that UniPipe can advertise to Platforms.
 
 We are going to use an example file provided by `unipipe generate` to generate a catalog with an example service offering.
 
@@ -26,16 +26,16 @@ Register your service broker with a platform of your choice to explore your cata
 - [Cloud Foundry](https://docs.cloudfoundry.org/services/managing-service-brokers.html#register-broker)
 - [Kubernetes](https://kubernetes.io/docs/concepts/extend-kubernetes/service-catalog/)
 
-Once you order your first instance, an [instance.yml](#instance-yml) file will appear in the instance git repository. This is the file that your CI/CD pipeline will get all information it needs to manage the service instance.
+Once you order your first instance, an [instance.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#instanceyml) file will appear in the instance git repository. This is the file that your CI/CD pipeline will get all information it needs to manage the service instance.
 
 > In the next tutorial, you will learn how `unipipe transform` allows you to process [instance.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#instanceyml) files.
 
 # 🗃️ Working with instance.yml files using unipipe transform
-After you have [created your first catalog](#tutorial--your-first-service-catalog-for-unipipe-service-broker) and ordered a first instance, it's time to figure out how the CI/CD pipeline will work with [instance.yml](#instance-yml) files.
+After you have [created your first catalog](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker) and ordered a first instance, it's time to figure out how the CI/CD pipeline will work with [instance.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#instanceyml) files.
 
 We are going to use an example file provided by `unipipe generate` to generate a registry of handlers that we then use in `unipipe transform` on our example service offering. The advantage here is, that we can later use the same commands in our CI/CD pipeline to manage new instances without parsing YAML.
 
-A handler is a typescript function that describes an output path and format for a service instance. Because [catalog.yml](#catalog-yml) holds a list of services and not every service might need the same transformation, we need to specify which handler is responsible for which service definition id. 
+A handler is a typescript function that describes an output path and format for a service instance. Because [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml) holds a list of services and not every service might need the same transformation, we need to specify which handler is responsible for which service definition id. 
 
 Let's find out what service definition id we have in our catalog. If you have [yq](https://github.com/mikefarah/yq) installed you can run `cat catalog.yml | yq '.services[].id'` to get a list of all service definition ids in your catalog.yml. Alternatively, do `cat catalog.yml` and check the `id` fields in the services list.
 
