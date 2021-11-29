@@ -14,3 +14,11 @@ Besides [Tutorials](Tutorials) you might want to consult other parts of the wiki
 - [How-To Guides](How-To-Guides) for instructions on solving specific challenges
 - [Understanding](Understanding) for the what's and why's around UniPipe
 - [Reference](Reference) for details on UniPipe interfaces 
+
+# 🕵️ Learning by examples
+
+Before diving into examples, we recommend running through the [Tutorials](Tutorials).
+
+We collect example implementations of pipelines under [`example/`](https://github.com/meshcloud/unipipe-service-broker/tree/master/examples/pipelines). 
+
+A complete instance repository of a running UniPipe Service Broker instance can be found in the repository [meshcloud/unipipe-demo](https://github.com/meshcloud/unipipe-demo).
