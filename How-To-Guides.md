@@ -18,6 +18,10 @@ curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/m
 curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.sh | sh
 ```
 
+**Windows**
+
+Simply copy the content of `cli/install.ps1` and run it in your PowerShell console.
+
 ## Deno install
 
 If you already have a [deno runtime](https://deno.land/#installation) installed on your system, you can install and upgrade unipipe cli comfortably via:
