@@ -5,7 +5,7 @@ The following picture shows how everything works together when offering services
 ![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/assets/OSB-Graphic-03.png "Service Broker interactions")
 
 Starting from the top left the following steps are run through:
-1. The service user books a service on the marketplace.
+1. The service user orders a service on the marketplace.
 2. The marketplace tells UniPipe service broker docker container that a new service instance was requested.
 3. UniPipe service broker writes a new file to the git repository. Until the status is updated in the git repository, it will report the status of the new service instance as `pending`.
 4. The file triggers the creation of a new service instance. After creation, the status `succesful` is written back to the git repository.
