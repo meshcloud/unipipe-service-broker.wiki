@@ -2,7 +2,7 @@
 
 The following picture shows how everything works together when offering services on a marketplace with UniPipe service broker.
 
-![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/assets/OSB-Graphic-03.png "Service Broker interactions")
+![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-overview.png "Service Broker interactions")
 
 Starting from the top left the following steps are run through:
 1. The service user orders a service on the marketplace.
