@@ -38,6 +38,8 @@ The recommended method is using terraform scripts created by unipipe generate. T
 
 ## Deploy UniPipe Service Broker with terraform
 
+Install unipipe cli by following the [How-To Guide](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli).
+
 Use `unipipe` cli to generate a deployment.
 ```sh
 # If you want to deploy on Azure run
@@ -45,7 +47,6 @@ unipipe generate unipipe-service-broker-deployment --deployment aci_tf --destina
 # If you want to deploy on GCP run
 unipipe generate unipipe-service-broker-deployment --deployment gcp_cloudrun_tf --destination .
 ```
-
 
 Open the resulting file and follow the instructions at the top.
 
