@@ -1,6 +1,6 @@
 # Understanding the UniPipe universe
 
-The following picture shows how the different bits and pieces work together to offer services on a marketplace with UniPipe service broker.
+The following picture shows how everything works together when offering services on a marketplace with UniPipe service broker.
 
 ![A marketplace that integrates with a Service Broker](https://github.com/meshcloud/unipipe-service-broker/blob/master/assets/OSB-Graphic-03.png "Service Broker interactions")
 
