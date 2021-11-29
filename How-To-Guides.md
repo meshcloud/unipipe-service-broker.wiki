@@ -42,7 +42,7 @@ The recommended method is using terraform scripts created by unipipe generate. T
 
 ## Deploy UniPipe Service Broker with terraform
 
-Install unipipe cli by following the [How-To Guide](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli).
+> You'll need unipipe cli installed to follow the instructions in this How-To guide. [🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
 
 Use `unipipe` cli to generate a deployment.
 ```sh
