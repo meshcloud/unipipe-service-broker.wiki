@@ -19,6 +19,6 @@ Besides [Tutorials](Tutorials) you might want to consult other parts of the wiki
 
 Before diving into examples, we recommend running through the [Tutorials](Tutorials).
 
-We collect example implementations of pipelines under [`example/`](https://github.com/meshcloud/unipipe-service-broker/tree/master/examples/pipeline). 
-
-A complete instance repository of a running UniPipe Service Broker instance can be found in the repository [meshcloud/unipipe-demo](https://github.com/meshcloud/unipipe-demo).
+- `unipipe generate` holds examples and ready-to-use scripts for deployments, catalogs, pipelines, ... 
+- We collect example implementations of pipelines under [`example/`](https://github.com/meshcloud/unipipe-service-broker/tree/master/examples/pipeline). 
+- A complete instance repository of a running UniPipe Service Broker instance can be found in the repository [meshcloud/unipipe-demo](https://github.com/meshcloud/unipipe-demo).
