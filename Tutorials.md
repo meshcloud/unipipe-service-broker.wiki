@@ -17,6 +17,8 @@ Open a terminal and navigate into the instance repository. Use unipipe cli to ge
 unipipe generate catalog --destination .
 ```
 
+Commit the catalog file and push your changes to the git repository.
+
 The service broker fetches the `catalog.yml` and makes it available under `https://<service-broker-url>/v2/catalog`. To test this, simply open `https://<service-broker-url>/v2/catalog` with your browser and enter the basic auth credentials that are configured for your service broker.
 
 Well done! With this setup you can advertise your service to any platform that speaks Open Service Broker API. 
