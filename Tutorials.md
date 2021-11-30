@@ -1,4 +1,4 @@
-The tutorials on this page are the ideal place to get started on your service owner joruney. They are meant to be run in order. The headlines give you orientation where you are in the process of getting UniPipe service broker up and running.
+The tutorials on this page are the ideal place to get started on your service owner journey. They are meant to be run in order. The headlines give you orientation where you are in the process of getting UniPipe service broker up and running.
 
 Have fun!
 
@@ -21,7 +21,7 @@ Commit the catalog file and push your changes to the git repository.
 
 The service broker fetches the `catalog.yml` and makes it available under `https://<service-broker-url>/v2/catalog`. To test this, simply open `https://<service-broker-url>/v2/catalog` with your browser and enter the basic auth credentials that are configured for your service broker.
 
-Well done! With this setup you can advertise your service to any platform that speaks Open Service Broker API. 
+Well done! With this setup you can advertise your service to any platform that speaks Open Service Broker API.
 
 Register your service broker with a platform of your choice to explore your catalog on the platform.
 - [meshStack](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker)
@@ -37,13 +37,13 @@ After you have [created your first catalog](https://github.com/meshcloud/unipipe
 
 We are going to use an example file provided by `unipipe generate` to generate a registry of handlers that we then use in `unipipe transform` on our example service offering. The advantage here is, that we can later use the same commands in our CI/CD pipeline to manage new instances without parsing YAML.
 
-A handler is a typescript function that describes an output path and format for a service instance. Because [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml) holds a list of services and not every service might need the same transformation, we need to specify which handler is responsible for which service definition id. 
+A handler is a typescript function that describes an output path and format for a service instance. Because [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml) holds a list of services and not every service might need the same transformation, we need to specify which handler is responsible for which service definition id.
 
-Let's find out what service definition id we have in our catalog. If you have [yq](https://github.com/mikefarah/yq) installed you can run `cat catalog.yml | yq '.services[].id'` to get a list of all service definition ids in your catalog.yml. Alternatively, do `cat catalog.yml` and check the `id` fields in the services list.
+Let's find out what service definition id we have in our catalog. If you have [yq](https://github.com/mikefarah/yq) installed you can run `cat catalog.yml | yq e '.services[].id' -` to get a list of all service definition ids in your catalog.yml. Alternatively, do `cat catalog.yml` and check the `id` fields in the services list.
 
 ```sh
 # Example output. Your result will differ, because `unipipe generate` uses randomly generated UUIDs for every generated catalog.
-$ cat catalog.yml | yq '.services[].id'
+$ cat catalog.yml | yq e '.services[].id' -
 
 "07555200-7f39-4125-81d3-7dd17a4bc38e"
 "fa262d12-8b6b-4a45-b07a-27410cd87f9b"
