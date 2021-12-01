@@ -1,4 +1,4 @@
-# 🕹️ How to install unipipe cli
+# 🕹️ How to install Unipipe CLI
 
 Run the command below depending on your operating system.
 
@@ -12,7 +12,7 @@ Check the content of the file to be sure that the install script is safe.
 curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.sh | sudo bash
 ```
 
-**Mac OS X**
+**Mac OS**
 
 ```
 curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.sh | sh
@@ -22,7 +22,7 @@ curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/m
 
 Simply copy the content of `cli/install.ps1` and run it in your PowerShell console.
 
-## Install Unipipe with Deno
+**Install Unipipe CLI with Deno**
 
 If you already have a [deno runtime](https://deno.land/#installation) installed on your system, you can install and upgrade unipipe cli comfortably via:
 
@@ -30,17 +30,26 @@ If you already have a [deno runtime](https://deno.land/#installation) installed 
 deno install --unstable --allow-read --allow-write --allow-env --allow-net --allow-run https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/unipipe/main.ts
 ```
 
+**Install Unipipe CLI with Brew ( Experimental MacOS )**
+If you are using brew package manager, you can also use the following commands to install `Unipipe CLI`
+
+```
+brew tap meshcloud/unipipe
+brew install unipipe
+```
+
+# How to upgrade Unipipe CLI
 Use the builtin `unipipe upgrade` command to switch to a particular official version of the cli.
 
 # 🚢 How to deploy UniPipe Service Broker
 
-Given that UniPipe Service Broker is simply a docker container that can run anywhere, there are many different ways to deploy it. 
+Given that UniPipe Service Broker is simply a docker container that can run anywhere, there are many different ways to deploy it.
 
 The recommended method is using terraform scripts created by unipipe generate. This is currently supported for:
 - [Azure](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
 - [GCP](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
 
-## Deploy UniPipe Service Broker with terraform
+## Deploy UniPipe Service Broker with Terraform
 
 > You'll need unipipe cli installed to follow the instructions in this How-To guide. [🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
 
@@ -52,14 +61,14 @@ unipipe generate unipipe-service-broker-deployment --deployment aci_tf --destina
 unipipe generate unipipe-service-broker-deployment --deployment gcp_cloudrun_tf --destination .
 ```
 
-Open the resulting file and follow the instructions at the top.
+Open the resulting file and `follow the instructions` at the top.
 
-When you are done, apply terraform.
+When you are done, apply the terraform template.
 ```sh
 terraform apply
 ```
 The terraform output contains an SSH public key. The Service Broker uses the SSH key to access the git instance repository.
-Grant write access on the git instance repository to this SSH key. 
+Grant write access on the git instance repository to this SSH key.
 - For a git repository hosted on GitHub, add the SSH key as a "Deploy Key". Follow the [official GitHub Docs](https://docs.github.com/en/developers/overview/managing-deploy-keys#setup-2) for this.
 - For a git repository hosted on GitLab, add the SSH key as a "Deploy Key". Follow the [official GitLab Docs](https://docs.gitlab.com/ee/user/project/deploy_keys/#how-to-enable-deploy-keys) for this.
 - For a git repository hosted on a different platform, consult the documentation of the platform provider.
@@ -74,7 +83,7 @@ These images are built on GitHub actions and are available publicly
 docker pull ghcr.io/meshcloud/unipipe-service-broker:latest
 ```
 
-Run the container with configuration passed as environment variables. 
+Run the container with configuration passed as environment variables.
 > Environment variables are described in the [Configuration Reference](#configuration-reference).
 
 > Note: We used to publish old versions of unipipe-service-broker as GitHub packages
@@ -107,9 +116,9 @@ Build and deploy using the manifest file from above:
 
 ```sh
 # Build the jar
-./gradlew build 
+./gradlew build
 # Deploy it to CF
-cf push -f cf-manifest.yml 
+cf push -f cf-manifest.yml
 ```
 
 ## Manually deploy a Azure Container Group for UniPipe Service Broker + Caddy (SSL)
@@ -194,11 +203,11 @@ example-osb.westeurope.azurecontainer.io {
 }
 ```
 
-*Note: You must ensure that the Azure DNS label is not already used by another resource. You can check by creating an Azure Container Instance. Skip everything and go straight to the Network Tab and enter a DNS Label.*  
+*Note: You must ensure that the Azure DNS label is not already used by another resource. You can check by creating an Azure Container Instance. Skip everything and go straight to the Network Tab and enter a DNS Label.*
 
 You can also use your own DNS entry if you want.
 
-You need to get the base64 string of the file, i.e. by executing the following command: 
+You need to get the base64 string of the file, i.e. by executing the following command:
 
 ```bash
 base64 [pathToFile]
@@ -214,7 +223,7 @@ ABC123=
 
 2. Deployment YAML file
 
-Here is an template of the deployment YAML file: 
+Here is an template of the deployment YAML file:
 
 ```yaml
 api-version: 2019-12-01
@@ -222,7 +231,7 @@ location: westeurope
 name: gneric-osb-with-ssl         # configure a name for your azure container group
 properties:
   containers:
-  - name: caddy                   # re-name the container if needed. Beaware of the Azure constrains for the container name 
+  - name: caddy                   # re-name the container if needed. Beaware of the Azure constrains for the container name
     properties:
       image: registry.hub.docker.com/library/caddy
       ports:
@@ -253,7 +262,7 @@ properties:
         - name: GIT_REMOTE
           secureValue:
         - name: GIT_REMOTE_BRANCH
-          secureValue:                  
+          secureValue:
         - name: GIT_LOCAL_PATH
           secureValue:
         - name: GIT_SSH_KEY
@@ -279,7 +288,7 @@ properties:
     azureFile:
       sharename: acishare
       storageAccountName: osbstorage
-      storageAccountKey: <Storage account key>  
+      storageAccountKey: <Storage account key>
   ipAddress:
     ports:
     - port: 443
@@ -330,13 +339,13 @@ properties:
         - name: GIT_REMOTE_BRANCH
           secureValue:
         - name: GIT_USERNAME
-          secureValue: 
+          secureValue:
         - name: GIT_PASSWORD
-          secureValue: 
+          secureValue:
         - name: APP_BASIC_AUTH_USERNAME
-          secureValue: 
+          secureValue:
         - name: APP_BASIC_AUTH_PASSWORD
-          secureValue: 
+          secureValue:
   volumes:
   - secret:
       Caddyfile: "ABC123="
@@ -345,7 +354,7 @@ properties:
     azureFile:
       sharename: acishare
       storageAccountName: osbstorage
-      storageAccountKey: <Storage account key>  
+      storageAccountKey: <Storage account key>
   ipAddress:
     ports:
     - port: 443

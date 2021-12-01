@@ -2,7 +2,7 @@ The tutorials on this page are the ideal place to get started on your service ow
 
 Have fun!
 
-> You'll need unipipe cli installed to follow the instructions on this page. [🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
+> You'll need unipipe cli installed to follow the instructions on this page. [🕹️ How to install Unipipe CLI](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
 
 # 📒 Your first service catalog for UniPipe Service Broker
 Start by deploying UniPipe Service Broker as described in the [How To Guides section](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#-how-to-deploy-unipipe-service-broker).
@@ -17,6 +17,8 @@ Open a terminal and navigate into the instance repository. Use unipipe cli to ge
 unipipe generate catalog --destination .
 ```
 
+
+
 Commit the catalog file and push your changes to the git repository.
 
 The service broker fetches the `catalog.yml` and makes it available under `https://<service-broker-url>/v2/catalog`. To test this, simply open `https://<service-broker-url>/v2/catalog` with your browser and enter the basic auth credentials that are configured for your service broker.
@@ -27,6 +29,8 @@ Register your service broker with a platform of your choice to explore your cata
 - [meshStack](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker)
 - [Cloud Foundry](https://docs.cloudfoundry.org/services/managing-service-brokers.html#register-broker)
 - [Kubernetes](https://kubernetes.io/docs/concepts/extend-kubernetes/service-catalog/)
+
+The following page can be used to customize your catalog template for meshStack Platform. It is especially useful for customizing your widgets. https://docs.meshcloud.io/docs/meshstack.meshmarketplace.profile.html#things-to-keep-in-mind
 
 Once you order your first instance, an [instance.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#instanceyml) file will appear in the instance git repository. This is the file that your CI/CD pipeline will get all information it needs to manage the service instance.
 
@@ -78,4 +82,27 @@ Define a pipeline that acts on any commit
 ```sh
 # GitHub expects workflow definitions in .github/workflows/
 unipipe generate github-workflow --destination .github/workflows/
+```
+
+Once the CI/CD pipeline is set, the workflow will look like below.
+
+![Unipipe Workflow](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-workflow.png "Unipipe Workflow")
+
+You can use the following `mermaid.js` code to create the same diagram
+```mermaid
+flowchart LR
+    MarketplaceService--New Instance Request-->OSBContainer
+    OSBContainer--Commit the request into the GIT repository-->CodeRepo
+    CodeRepo--Triggers CI/CD pipeline-->CodePipeline
+
+subgraph PipelineSteps
+    direction LR
+    DownloadUnipipeCLI
+    DownloadTerraform
+    ExecuteUnipipeTransform
+    ExecuteShellScript
+    ExecuteUnipipeUpdate
+end
+    CodePipeline-->PipelineSteps
+    PipelineSteps--Commit the latest changes with skip-ci method-->CodeRepo
 ```
