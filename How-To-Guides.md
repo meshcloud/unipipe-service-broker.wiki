@@ -34,8 +34,7 @@ deno install --unstable --allow-read --allow-write --allow-env --allow-net --all
 If you are using brew package manager, you can also use the following commands to install `Unipipe CLI`
 
 ```
-brew tap meshcloud/unipipe
-brew install unipipe
+brew tap meshcloud/unipipe && brew install unipipe
 ```
 
 # How to upgrade Unipipe CLI
