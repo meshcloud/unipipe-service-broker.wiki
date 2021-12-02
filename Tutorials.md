@@ -113,4 +113,4 @@ end
 ```
 
 # 🕹 Demo
-If you want to see all of these steps work in progress, you can use following example folder `example/pipeline/` in this repository or our unipipe-demo repository ( https://github.com/meshcloud/unipipe-demo )
+If you want to see all of these steps working together, you can use following example folder `example/pipeline/` in this repository or our unipipe-demo repository ( https://github.com/meshcloud/unipipe-demo )
