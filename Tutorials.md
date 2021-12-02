@@ -89,7 +89,7 @@ Define a pipeline that acts on any commit
 unipipe generate github-workflow --destination .github/workflows/
 ```
 
-Once the CI/CD pipeline is set, the workflow will look like below.
+Commit your Github workflow into your repository as `.github/workflows/github-workflow.yml`. Once the CI/CD pipeline is set, the workflow will look like below.
 
 ![Unipipe Workflow](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-workflow.png "Unipipe Workflow")
 
