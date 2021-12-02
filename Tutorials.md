@@ -17,8 +17,6 @@ Open a terminal and navigate into the instance repository. Use unipipe cli to ge
 unipipe generate catalog --destination .
 ```
 
-
-
 Commit the catalog file and push your changes to the git repository.
 
 The service broker fetches the `catalog.yml` and makes it available under `https://<service-broker-url>/v2/catalog`. To test this, simply open `https://<service-broker-url>/v2/catalog` with your browser and enter the basic auth credentials that are configured for your service broker.
@@ -74,6 +72,13 @@ If any instances are found that match the service definition id, the above comma
 
 Good job! You are now ready to jump into developing your first UniPipe Service Broker pipeline.
 
+# Working with execution-scripts
+Execution scripts are optional steps to perform your pipeline logic. The CI/CD pipelines(workflows) can also adapt the same logic as well. When the `handler.js` file creates the new serviceInstance folders/templates, you can use the execution-script to automate your resource creation or deletion. You can use `unipipe generate execution-script` command to create Terraform execution script as an example. This script also has logic that defines whether these serviceInstances will be created or deleted for each instance.
+
+```
+unipipe generate execution-script --destination .
+```
+
 # ⚙️ Your first UniPipe Service Broker pipeline using GitHub actions
 
 We are going to use example files provided by `unipipe generate` to generate a GitHub actions pipeline that acts on commits by UniPipe.
@@ -106,3 +111,6 @@ end
     CodePipeline-->PipelineSteps
     PipelineSteps--Commit the latest changes with skip-ci method-->CodeRepo
 ```
+
+# 🕹 Demo
+If you want to see all of these steps work in progress, you can use following example folder `example/pipeline/` in this repository or our unipipe-demo repository ( https://github.com/meshcloud/unipipe-demo )
