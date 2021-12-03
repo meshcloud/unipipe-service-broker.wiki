@@ -31,11 +31,18 @@ deno install --unstable --allow-read --allow-write --allow-env --allow-net --all
 ```
 
 **Install Unipipe CLI with Brew ( Experimental MacOS )**
+
 If you are using brew package manager, you can also use the following commands to install `Unipipe CLI`
 
 ```
 brew tap meshcloud/unipipe && brew install unipipe
 ```
+
+# [MACOS] How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
+The easiest solution is that locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. This will ask that `Do you trust this developer` and click `Yes` button. Afterwards you will not receive such an error from `unipipe` anymore.
+
+If you want to read more about it, you can use the following Apple Documentation:
+https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
 
 # How to upgrade Unipipe CLI
 Use the builtin `unipipe upgrade` command to switch to a particular official version of the cli.
