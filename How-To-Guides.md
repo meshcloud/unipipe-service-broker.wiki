@@ -30,7 +30,7 @@ If you already have a [deno runtime](https://deno.land/#installation) installed 
 deno install --unstable --allow-read --allow-write --allow-env --allow-net --allow-run https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/unipipe/main.ts
 ```
 
-**Install Unipipe CLI with Brew ( Experimental MacOS )**
+**Install Unipipe CLI with Brew (Experimental MacOS)**
 
 If you are using brew package manager, you can also use the following commands to install `Unipipe CLI`
 
@@ -38,8 +38,8 @@ If you are using brew package manager, you can also use the following commands t
 brew tap meshcloud/unipipe && brew install unipipe
 ```
 
-# [MACOS] How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
-The easiest solution is that locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. This will ask that `Do you trust this developer` and click `Yes` button. Afterwards you will not receive such an error from `unipipe` anymore.
+## How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
+Locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. Confirm that you `Do you trust this developer` by clicking the `Yes` button.
 
 If you want to read more about it, you can use the following Apple Documentation:
 https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
