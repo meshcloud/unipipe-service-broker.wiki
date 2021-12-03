@@ -24,7 +24,7 @@ Alternatively, if you are using brew package manager:
 brew tap meshcloud/unipipe && brew install unipipe
 ```
 
-### How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
+*** How to fix `unipipe cannot be opened because it is from an unidentified developer` issue ***
 Locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. Confirm that you `Do you trust this developer` by clicking the `Yes` button.
 
 If you want to read more about it, you can use the following Apple Documentation:
