@@ -122,7 +122,7 @@ This is how your directory might end up looking.
 
 ![Unipipe Directory Structure](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-directory-structure.png "Unipipe Directory Structure")
 
-# Where to go from here?
+# 🗺️ I finished the tutorials. Where to go from here?
 Your journey is just beginning. 
 
 You can continue by [🕵️ Learning by examples](https://github.com/meshcloud/unipipe-service-broker/wiki#%EF%B8%8F-learning-by-examples)
