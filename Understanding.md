@@ -28,3 +28,13 @@ This library provides all controllers necessary to implement the OSB API. You
 only have to implement specific services and can focus on the actual
 implementation of your Service Broker and no details of how the API must look
 like exactly. The corresponding request and response objects are provided by the library.
+
+# What is the recommended way to provide multiple marketplace services with one UniPipe service broker
+
+Every UniPipe service broker instance can manage multiple services. Start by defining services in your [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml), for example by following [this tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker) file. 
+Prepare a [handler.js](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#%EF%B8%8F-working-with-instanceyml-files-using-unipipe-transform) transformation script for every service definition.
+In the last step, your CI/CD pipeline's job is to execute `unipipe transform` and finally, do what is necessary for service management, [the execution scripts tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#working-with-execution-scripts) gives an idea on how to do that.
+
+This is how your directory might end up looking.
+
+![Unipipe Directory Structure](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-directory-structure.png "Unipipe Directory Structure")
