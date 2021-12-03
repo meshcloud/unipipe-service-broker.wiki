@@ -112,13 +112,17 @@ end
     PipelineSteps--Commit the latest changes with skip-ci method-->CodeRepo
 ```
 
-# How to prepare your directory to work with multiple marketplace services
+# 🗂️ How to prepare your directory to work with multiple marketplace services
 
-Every Unipipe OSB instance can manage multiple marketplace services. First you should define them in your [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker) file and afterwards you should prepare your [handler.js](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#%EF%B8%8F-working-with-instanceyml-files-using-unipipe-transform) transformation script to automate your workload. As a last step, your CI/CD pipeline's job is that executing these transformation scripts and [applying/fulfilling your customer's request](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#working-with-execution-scripts).
+Every Unipipe OSB instance can manage multiple marketplace services. Start by defining services in your [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml), for example by following [this tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker) file. 
+Prepare a [handler.js](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#%EF%B8%8F-working-with-instanceyml-files-using-unipipe-transform) transformation script for every service definition.
+In the last step, your CI/CD pipeline's job is to execute `unipipe transform` and finally, do what is necessary for service management, [the execution scripts tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#working-with-execution-scripts) gives an idea on how to do that.
 
-You can have an idea about how you can properly structure your directory with the following image.
+This is how your directory might end up looking.
 
 ![Unipipe Directory Structure](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-directory-structure.png "Unipipe Directory Structure")
 
-# 🕹 Demo
-If you want to see all of these steps working together, you can use following example folder `example/pipeline/` in this repository or our unipipe-demo repository ( https://github.com/meshcloud/unipipe-demo )
+# Where to go from here?
+Your journey is just beginning. 
+
+You can continue by [🕵️ Learning by examples](https://github.com/meshcloud/unipipe-service-broker/wiki#%EF%B8%8F-learning-by-examples)
