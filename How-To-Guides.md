@@ -18,31 +18,29 @@ curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/m
 curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.sh | sh
 ```
 
+Alternatively, if you are using brew package manager:
+
+```
+brew tap meshcloud/unipipe && brew install unipipe
+```
+
+How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
+Locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. Confirm that you `Do you trust this developer` by clicking the `Yes` button.
+
+If you want to read more about it, you can use the following Apple Documentation:
+https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
+
 **Windows**
 
 Simply copy the content of `cli/install.ps1` and run it in your PowerShell console.
 
-**Install Unipipe CLI with Deno**
+## Install Unipipe CLI with Deno
 
 If you already have a [deno runtime](https://deno.land/#installation) installed on your system, you can install and upgrade unipipe cli comfortably via:
 
 ```bash
 deno install --unstable --allow-read --allow-write --allow-env --allow-net --allow-run https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/unipipe/main.ts
 ```
-
-**Install Unipipe CLI with Brew (Experimental MacOS)**
-
-If you are using brew package manager, you can also use the following commands to install `Unipipe CLI`
-
-```
-brew tap meshcloud/unipipe && brew install unipipe
-```
-
-## How to fix `unipipe cannot be opened because it is from an unidentified developer` issue
-Locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. Confirm that you `Do you trust this developer` by clicking the `Yes` button.
-
-If you want to read more about it, you can use the following Apple Documentation:
-https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
 
 # How to upgrade Unipipe CLI
 Use the builtin `unipipe upgrade` command to switch to a particular official version of the cli.
