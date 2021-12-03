@@ -72,7 +72,7 @@ If any instances are found that match the service definition id, the above comma
 
 Good job! You are now ready to jump into developing your first UniPipe Service Broker pipeline.
 
-# Working with execution-scripts
+# 📜 Working with execution-scripts
 Execution scripts are optional steps to perform your pipeline logic. The CI/CD pipelines(workflows) can also adapt the same logic as well. When the `handler.js` file creates the new serviceInstance folders/templates, you can use the execution-script to automate your resource creation or deletion. You can use `unipipe generate execution-script` command to create Terraform execution script as an example. This script also has logic that defines whether these serviceInstances will be created or deleted for each instance.
 
 ```
