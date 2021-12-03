@@ -112,17 +112,7 @@ end
     PipelineSteps--Commit the latest changes with skip-ci method-->CodeRepo
 ```
 
-# 🗂️ How to prepare your directory to work with multiple marketplace services
-
-Every UniPipe service broker instance can manage multiple services. Start by defining services in your [catalog.yml](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#catalogyml), for example by following [this tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#-your-first-service-catalog-for-unipipe-service-broker) file. 
-Prepare a [handler.js](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#%EF%B8%8F-working-with-instanceyml-files-using-unipipe-transform) transformation script for every service definition.
-In the last step, your CI/CD pipeline's job is to execute `unipipe transform` and finally, do what is necessary for service management, [the execution scripts tutorial](https://github.com/meshcloud/unipipe-service-broker/wiki/Tutorials#working-with-execution-scripts) gives an idea on how to do that.
-
-This is how your directory might end up looking.
-
-![Unipipe Directory Structure](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-directory-structure.png "Unipipe Directory Structure")
-
 # 🗺️ I finished the tutorials. Where to go from here?
-Your journey is just beginning. 
+Your journey is just beginning.
 
 You can continue by [🕵️ Learning by examples](https://github.com/meshcloud/unipipe-service-broker/wiki#%EF%B8%8F-learning-by-examples)
