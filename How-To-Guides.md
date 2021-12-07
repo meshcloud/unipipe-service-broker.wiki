@@ -87,7 +87,7 @@ docker pull ghcr.io/meshcloud/unipipe-service-broker:latest
 ```
 
 Run the container with configuration passed as environment variables.
-> Environment variables are described in the [Configuration Reference](#configuration-reference).
+> Environment variables are described in the [Configuration Reference](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#configuration-reference).
 
 > Note: We used to publish old versions of unipipe-service-broker as GitHub packages
 > (not GHCR) which unfortunately can't be deleted from GitHub. Please make sure
