@@ -66,7 +66,7 @@ services:
         bindable: true
 ```
 
-> Use unipipe cli to generate a more elaborate example file: `unipipe generate catalog` 
+> Use unipipe cli to generate a more elaborate example file: `unipipe generate catalog`
 
 ## instance.yml
 
@@ -101,7 +101,60 @@ might update the description, to give the user some more information about the
 progress of his request.
 
 > Use unipipe cli to write status.yml files: `unipipe update --help`
+## g-metrics-%.yml
 
+This file contains the exposed `Gauge` metrics for the service instance id. % part can be replaced with any other string value ( e.g. `g-metrics-myresource-2022-01-01.yml` ). If there are more than one Gauge metrics file available, unipipe will merge the datasets automatically on the exposed service definition endpoint. The filenames must be starts with `g-metrics` and ends with `.yml` respectively. After the file is created, it can be accessed with the following link pattern `https://your-unipipe-osb-endpoint.com/metrics/gauges/$service-definition-id` (the $service-definition-id parameter must be replaced by your Service Definition Id for the Service Instance)
+
+```yaml
+serviceInstanceId: SERVICE_INSTANCE_ID
+resource: RESOURCE_NAME
+values: # EXAMPLE VALUES
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T12:00:00Z'
+  value: 7
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T13:00:00Z'
+  value: 1
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T14:00:00Z'
+  value: 5
+```
+
+## p-metrics-%.yml
+
+This file contains the exposed `PeriodicCounters` metrics for the service instance id. % part can be replaced with any other string value ( e.g. `p-metrics-myresource-2022-01-01.yml` ). If there are more than one Gauge metrics file available, unipipe will merge the datasets automatically on the exposed service definition endpoint. The filenames must be starts with `p-metrics` and ends with `.yml` respectively. After the file is created, it can be accessed with the following link pattern `https://your-unipipe-osb-endpoint.com/metrics/periodicCounters/$service-definition-id` (the $service-definition-id parameter must be replaced by your Service Definition Id for the Service Instance)
+
+```yaml
+serviceInstanceId: SERVICE_INSTANCE_ID
+resource: RESOURCE_NAME
+values: # EXAMPLE VALUES
+- writtenAt: '2022-01-07T00:00:00.000Z'
+  periodStart: '2022-01-07T14:00:00Z'
+  periodEnd: '2022-01-07T15:00:00Z'
+  countedValue: 1
+- writtenAt: '2022-01-07T00:00:00.000Z'
+  periodStart: '2022-01-07T15:00:00Z'
+  periodEnd: '2022-01-07T16:00:00Z'
+  countedValue: 2
+```
+## s-metrics-%.yml
+
+This file contains the exposed `SamplingCounters` metrics for the service instance id. % part can be replaced with any other string value ( e.g. `s-metrics-myresource-2022-01-01.yml` ). If there are more than one Gauge metrics file available, unipipe will merge the datasets automatically on the exposed service definition endpoint. The filenames must be starts with `s-metrics` and ends with `.yml` respectively. After the file is created, it can be accessed with the following link pattern `https://your-unipipe-osb-endpoint.com/metrics/samplingCounters/$service-definition-id` (the $service-definition-id parameter must be replaced by your Service Definition Id for the Service Instance)
+
+```yaml
+serviceInstanceId: SERVICE_INSTANCE_ID
+resource: RESOURCE_NAME
+values: # EXAMPLE VALUES
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T12:00:00Z'
+  value: 2
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T13:00:00Z'
+  value: 2
+- writtenAt: '2022-01-07T12:34:33.616Z'
+  observedAt: '2022-01-07T14:00:00Z'
+  value: 5
+```
 # Configuration Reference
 
 UniPipe service broker reads the following environment variables.
@@ -135,3 +188,81 @@ note that the RSA key is PEM encoded and therefore starts with
 `-----BEGIN RSA PRIVATE KEY-----`. OpenSSH encoded keys starting with
 `-----BEGIN OPENSSH PRIVATE KEY-----` must be converted to PEM before being
 used.
+
+# Metrics Reference
+
+Unipipe OSB can be used to expose your metrics datas directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation]("https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html").
+
+The following information is only explains how you can expose the metrics data with your Unipipe OSB.
+
+![Unipipe Metrics Workflow](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-metrics-workflow.png "Unipipe Metrics Workflow")
+
+When you provision a new service instance, it will create a new Folder under the `instances` folder with the service instance id as a folder name. You should provide your metric files inside these folders to expose your metrics for the service instance ( Please check the guides above for each metrics type. [Gauges](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#g-metrics-yml), [PeriodicCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#p-metrics-yml), [SamplingCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#s-metrics-yml)).
+
+
+You can use the following Dhall configurations to generate the metric data files.
+
+## MetricsProvider.dhall
+```dhall
+let Gauge = {
+    writtenAt: Text,
+    observedAt: Text,
+    value: Natural
+}
+
+let SamplingCounter = {
+    writtenAt: Text,
+    observedAt: Text,
+    value: Natural
+}
+
+let PeriodicCounter = {
+    writtenAt: Text,
+    periodStart: Text,
+    periodEnd: Text,
+    countedValue: Natural
+}
+
+let MetricsProvider =
+      let MetricsProvider =
+            < Gauge : Gauge
+            | Sampling : SamplingCounter
+            | Periodic : PeriodicCounter
+            >
+      in  MetricsProvider
+in  { Type = MetricsProvider, Gauge, SamplingCounter, PeriodicCounter }
+```
+## MetricsData.dhall
+```dhall
+let MetricsType = (./MetricsProvider.dhall).Type
+
+let MetricsData = {
+    serviceInstanceId: Text,
+    resource: Text,
+    values: List MetricsType
+}
+
+in MetricsData
+```
+## main.dhall
+```dhall
+let MetricsType = (./MetricsProvider.dhall).Type
+let MetricsData = (./MetricsData.dhall)
+
+let output: MetricsData = {
+    serviceInstanceId = "test-instance-id",
+    resource = "test-resource-name",
+    values =
+    [
+        MetricsType.Gauge { writtenAt="2022-01-07T12:00:00Z", observedAt="2022-01-07T12:00:00Z", value=5 },
+        MetricsType.Gauge { writtenAt="2022-01-07T13:00:00Z", observedAt="2022-01-07T13:00:00Z", value=4 },
+    ]
+}
+in output
+```
+
+> After the Dhall configuration files are created in the same folder, you can use the following code to generate the metrics file. For the example case which is above you should output as `g-metrics.yml` file as needed because `MetricsType.Gauge` values are used and put it in the correct service instance folder under the `instances` folder.
+
+```bash
+dhall-to-yaml <<< ./main.dhall > g-metrics.yml
+```

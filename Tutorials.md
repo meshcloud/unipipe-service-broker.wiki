@@ -112,6 +112,9 @@ end
     PipelineSteps--Commit the latest changes with skip-ci method-->CodeRepo
 ```
 
+# 📊 Extending your catalog with metrics feature
+Unipipe Service Broker can be used to expose your metrics. When Unipipe gets a new service instance request, it creates a `new service instance folder` under the `instances` folder and this folder is also the place to store your metric files if you want to expose them. Our [Reference](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#metrics-reference) section has a lot of information about the implementation if you want to learn more about it.
+
 # 🗺️ I finished the tutorials. Where to go from here?
 Your journey is just beginning.
 
