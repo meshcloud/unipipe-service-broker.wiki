@@ -191,7 +191,7 @@ used.
 
 # Metrics Reference
 
-Unipipe OSB can be used to expose your metrics datas directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation]("https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html").
+Unipipe OSB can be used to expose your metrics datas directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html).
 
 The following information is only explains how you can expose the metrics data with your Unipipe OSB.
 
