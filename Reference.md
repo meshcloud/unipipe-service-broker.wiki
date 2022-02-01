@@ -191,13 +191,13 @@ used.
 
 # Metrics Reference
 
-Unipipe OSB can be used to expose your metrics datas directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html).
+Unipipe OSB can be used to expose your metric datapoints directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html).
 
-The following information is only explains how you can expose the metrics data with your Unipipe OSB.
+The following information explains only how you can expose the metrics data with your Unipipe OSB.
 
 ![Unipipe Metrics Workflow](https://github.com/meshcloud/unipipe-service-broker/blob/master/.github/unipipe-metrics-workflow.png "Unipipe Metrics Workflow")
 
-When you provision a new service instance, it will create a new Folder under the `instances` folder with the service instance id as a folder name. You should provide your metric files inside these folders to expose your metrics for the service instance ( Please check the guides above for each metrics type. [Gauges](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#g-metrics-yml), [PeriodicCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#p-metrics-yml), [SamplingCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#s-metrics-yml)).
+When you provision a new service instance, it will create a new Folder under the `instances` folder with the service instance id as a folder name. You should provide your metric files inside these instance folders to expose your metrics ( Please check the guides above for each metrics type. [Gauges](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#g-metrics-yml), [PeriodicCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#p-metrics-yml), [SamplingCounters](https://github.com/meshcloud/unipipe-service-broker/wiki/Reference#s-metrics-yml)). If you don't provide any metric files, Unipipe OSB will return an empty json array `[]` as a response.
 
 
 You can use the following Dhall configurations to generate the metric data files.
@@ -261,7 +261,7 @@ let output: MetricsData = {
 in output
 ```
 
-> After the Dhall configuration files are created in the same folder, you can use the following code to generate the metrics file. For the example case which is above you should output as `g-metrics.yml` file as needed because `MetricsType.Gauge` values are used and put it in the correct service instance folder under the `instances` folder.
+> After the Dhall configuration files are created in the same folder, you can use the following code to generate the metrics file. For the example case which is above you should output as `g-metrics.yml` file as needed because `MetricsType.Gauge` values are used and youy should put the generated file in the correct service instance folder under the `instances` folder.
 
 ```bash
 dhall-to-yaml <<< ./main.dhall > g-metrics.yml
