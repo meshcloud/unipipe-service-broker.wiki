@@ -32,10 +32,14 @@ instances
     <instance-id>
         instance.yml  # contains all service instance info written by the
         status.yml    # this file contains the current status, which is updated by the pipeline
+        g-metrics-%.yml # optional: gauge metric files
+        s-metrics-%.yml # optional: sampling counter metric files
+        p-metrics-%.yml # optional: periodic counter metric files
         bindings
             <binding-id>
                 binding.yml # contains all binding info written by the UniPipe Service Broker
                 status.yml  # this file contains the current status, which is updated by the pipeline
+                credentials.yml # optional: credential for this binding to return to service marketplace/platform
 ```
 
 > Use unipipe cli to parse an instance repository: `unipipe list --help`
