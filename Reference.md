@@ -75,7 +75,7 @@ services:
 ## instance.yml
 
 The YAML structure is based on the OSB Spec (see
-[expected_instance.yml](src/test/resources/expected_instance.yml)). You can use
+[expected_instance.yml](https://github.com/meshcloud/unipipe-service-broker/blob/master/src/test/resources/expected_instance.yml). You can use
 all information provided in this file in your CI/CD pipeline. The most essential
 properties that will be used in all service brokers are `planId` and `deleted`.
 The `deleted` property is the one that indicates to the pipeline, that this
@@ -87,7 +87,7 @@ instance shall be deleted.
 
 It is basically the same as the instance.yml, but on binding level. For an
 example file, see
-[expected_binding.yml](src/test/resources/expected_binding.yml).
+[expected_binding.yml](https://github.com/meshcloud/unipipe-service-broker/blob/master/src/test/resources/expected_binding.yml).
 
 ## status.yml
 
