@@ -92,7 +92,7 @@ example file, see
 ## credentials.yml
 
 This feature only supported by service bindings. If you want to give some outputs from your service bindings, you can simply create `credentials.yml` file inside of the bindings folder and put your credentials in it. Afterwards unipipe service broker automatically will serve your credentials. Based on the Yaml standard, the credential format is `key: value`. These credentials can also be created by unipipe-cli itself. Both `unipipe browse` and `unipipe update` commands can be used to set binding credentials.
-[expected_credentials.yml](src/test/resources/expected_credentials.yml).
+[expected_credentials.yml](https://github.com/meshcloud/unipipe-service-broker/blob/master/src/test/resources/expected_credentials.yml).
 
 ## status.yml
 
