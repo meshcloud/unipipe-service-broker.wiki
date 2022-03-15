@@ -33,6 +33,12 @@ Locate your `unipipe` application file and press with your right mouse click on 
 
 Simply copy the content of `cli/install.ps1` and run it in your PowerShell console.
 
+```powershell
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+
 ## Install Unipipe CLI with Deno
 
 If you already have a [deno runtime](https://deno.land/#installation) installed on your system, you can install and upgrade unipipe cli comfortably via:
@@ -42,7 +48,7 @@ deno install --unstable --allow-read --allow-write --allow-env --allow-net --all
 ```
 
 # How to upgrade Unipipe CLI
-Use the builtin `unipipe upgrade` command to switch to a particular official version of the cli.
+Use the built-in `unipipe upgrade` command to switch to a particular official version of the cli.
 
 # 🚢 How to deploy UniPipe Service Broker
 
@@ -66,7 +72,7 @@ unipipe generate unipipe-service-broker-deployment --deployment gcp_cloudrun_tf 
 
 Open the resulting file and `follow the instructions` at the top.
 
-When you are done, apply the terraform template.
+When you are done, apply the Terraform template.
 ```sh
 terraform apply
 ```
@@ -182,7 +188,7 @@ You need the following 3 information for your deployment file configuration (nex
 
     copy the output which will be used later.
 
-Create the deployment files. Two files are need to deploy the Azure Container Group
+Create the deployment files. Two files are needed to deploy the Azure Container Group
 
 - the deployment YAML file which defines your Container Group
 - Caddyfile, the caddy configuration for the https reverse proxy
