@@ -384,3 +384,10 @@ az container create --file [deploymentYAML] --resource-group [resourceGroupName]
 ```
 
 NOTE: Please be aware that caddy's automatic certificate provisioning (if no persistent storage is configured) is limited to 5 certificates per week → this limits the re-start as well as the stop and start of the container (and container group) to max. 5 times.
+
+# Run garbage collection for deleted instances
+
+```sh
+# Run this command from the repository root
+unipipe list --deleted -o json | jq '.[].instance.serviceInstanceId' | xargs -I % sh -c 'rm -rf instances/%'
+```
