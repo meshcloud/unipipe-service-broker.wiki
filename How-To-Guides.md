@@ -387,6 +387,10 @@ NOTE: Please be aware that caddy's automatic certificate provisioning (if no per
 
 # Run garbage collection for deleted instances
 
+You can clean up deleted instances every once in a while for example as a nightly job in a CI/CD pipeline.
+
+The below command would delete instance folders for deleted instances:
+
 ```sh
 # Run this command from the repository root
 unipipe list --deleted -o json | jq '.[].instance.serviceInstanceId' | xargs -I % sh -c 'rm -rf instances/%'
