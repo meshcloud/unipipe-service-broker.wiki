@@ -194,9 +194,10 @@ There is a space `` between `-----BEGIN RSA PRIVATE KEY-----` and
 the key as well as between the key and `----END RSA PRIVATE KEY-----`. If you
 omit these spaces unipipe will not be able to read the private key. Please also
 note that the RSA key is PEM encoded and therefore starts with
-`-----BEGIN RSA PRIVATE KEY-----`. OpenSSH encoded keys starting with
+`-----BEGIN RSA PRIVATE KEY-----`. 
+OpenSSH encoded keys starting with
 `-----BEGIN OPENSSH PRIVATE KEY-----` must be converted to PEM before being
-used.
+used. There is an [open issue about supporting openssh formatted keys](https://github.com/meshcloud/unipipe-service-broker/issues/67).
 
 # Metrics Reference
 
