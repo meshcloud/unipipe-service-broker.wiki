@@ -169,25 +169,25 @@ values: # EXAMPLE VALUES
 UniPipe service broker reads the following environment variables.
 
 - `GIT_REMOTE`: The remote Git repository to push the repo to
-- `GIT_REMOTE-BRANCH`: The used branch of the remote Git repository
-- `GIT_LOCAL-PATH`: The path where the local Git Repo shall be created/used.
+- `GIT_REMOTE_BRANCH`: The used branch of the remote Git repository
+- `GIT_LOCAL_PATH`: The path where the local Git Repo shall be created/used.
   Defaults to tmp/git
-- `GIT_SSH-KEY`: If you want to use SSH, this is the PEM encoded RSA SSH key to
+- `GIT_SSH_KEY`: If you want to use SSH, this is the PEM encoded RSA SSH key to
   be used for accessing the remote repo. Linebreaks must be replaced with
   spaces.
 - `GIT_USERNAME`: If you use HTTPS to access the git repo, define the HTTPS
   username here
 - `GIT_PASSWORD`: If you use HTTPS to access the git repo, define the HTTPS
   password here
-- `APP_BASIC-AUTH-USERNAME`: The service broker API itself is secured via HTTP
+- `APP_BASIC_AUTH_USERNAME`: The service broker API itself is secured via HTTP
   Basic Auth. Define the username for this here.
-- `APP_BASIC-AUTH-PASSWORD`: Define the basic auth password for requests against
+- `APP_BASIC_AUTH_PASSWORD`: Define the basic auth password for requests against
   the API
 
-The expected format for the `GIT_SSH-KEY` variable looks like this:
+The expected format for the `` variable looks like this:
 
 ```text
-GIT_SSH-KEY=-----BEGIN RSA PRIVATE KEY----- Hgiud8z89ijiojdobdikdosaa+hnjk789hdsanlklmladlsagasHOHAo7869+bcG x9tD2aI3...ysKQfmAnDBdG4= -----END RSA PRIVATE KEY-----
+GIT_SSH_KEY=-----BEGIN RSA PRIVATE KEY----- Hgiud8z89ijiojdobdikdosaa+hnjk789hdsanlklmladlsagasHOHAo7869+bcG x9tD2aI3...ysKQfmAnDBdG4= -----END RSA PRIVATE KEY-----
 ```
 
 There is a space `` between `-----BEGIN RSA PRIVATE KEY-----` and
