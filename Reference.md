@@ -184,6 +184,8 @@ UniPipe service broker reads the following environment variables.
 - `APP_BASIC_AUTH_PASSWORD`: Define the basic auth password for requests against
   the API
 
+## Details on `GIT_SSH_KEY`
+
 The expected format for the `GIT_SSH_KEY` variable looks like this:
 
 ```text
