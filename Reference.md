@@ -199,6 +199,14 @@ OpenSSH encoded keys starting with
 `-----BEGIN OPENSSH PRIVATE KEY-----` must be converted to PEM before being
 used. There is an [open issue about supporting openssh formatted keys](https://github.com/meshcloud/unipipe-service-broker/issues/67).
 
+Here is how to generate a valid SSH key manually
+
+```sh
+ssh-keygen -t ecdsa -b 384 -m pem -f unipipe-ssh -P ""
+tr '\n' ' ' < unipipe-ssh
+```
+
+
 # Metrics Reference
 
 Unipipe OSB can be used to expose your metric datapoints directly from your Git repository. The latest information about the implementation with meshStack can be found in meshcloud's [Metrics-based Metering documentation](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.metrics-metering.html).
