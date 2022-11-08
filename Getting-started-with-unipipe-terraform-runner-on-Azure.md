@@ -27,6 +27,11 @@ Open the `main.tf` file and replace all '...' with proper values.
 
 Run `terraform init` and then `terraform apply`.
 
+The resource group should look something like this
+
+<img width="1763" alt="image" src="https://user-images.githubusercontent.com/67903933/200546441-6142946c-0a4a-44ba-9515-6496e54fbc43.png">
+
+
 ## Create a hello world service
 
 Run `unipipe generate terraform-runner-hello-world` in the repository root.
