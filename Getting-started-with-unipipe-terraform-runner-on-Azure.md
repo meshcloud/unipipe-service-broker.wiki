@@ -59,23 +59,20 @@ For meshStack, please consult the [meshcloud docs](https://docs.meshcloud.io/doc
 
 Then go on and order a service instance and a binding.
 
-The hello-world-service will apply the terraform module in the service binding folder.
+The hello-world-service will apply the terraform module in the service binding folder. The result will look like this:
 
 ```
-├── instances
-│   └── f5dac40c-f280-4a1e-80c1-666fdfd04474
-│       ├── bindings
-│       │   └── 94e83a03-f4d2-41a1-af40-f602d3165b5a
-│       │       ├── backend.tf
-│       │       ├── binding.yml
-│       │       ├── module.tf.json
-│       │       ├── pizza_receipe_<topping chosen during order>.txt
-│       │       ├── status.yml
-│       │       └── terraform.tfstate.d
-│       │           └── 94e83a03-f4d2-41a1-af40-f602d3165b5a
-│       │               └── terraform.tfstate
-│       ├── instance.yml
-│       └── status.yml
+instances
+└── <some uuid>
+    ├── bindings
+    │   └── <some uuid>
+    │       ├── backend.tf
+    │       ├── binding.yml
+    │       ├── module.tf.json
+    │       ├── pizza_receipe_Funghi.txt
+    │       └── status.yml
+    ├── instance.yml
+    └── status.yml
 ```
 
 
