@@ -1,0 +1,62 @@
+# Who this tutorial is for
+
+You want to build your first service using unipipe + terraform.
+
+# Prerequesites
+
+* write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
+* unipipe cli installed
+* contributor rights on an Azure subscription that should host the service-broker and terraform-runner containers
+
+# Steps
+
+## Deploying on Azure
+
+We are going to use the [terraform-azure-unipipe](https://github.com/meshcloud/terraform-azure-unipipe) module for deployment.
+
+Copy the files in the `examples/standard-deployment-with-terraform-runner` folder into your empty git repository under `terraform/deployment`
+
+```sh
+mkdir -p terraform/deployment
+cd terraform/deployment
+curl https://raw.githubusercontent.com/meshcloud/terraform-azure-unipipe/main/examples/standard-deployment-with-terraform-runner/main.tf > main.tf
+curl https://raw.githubusercontent.com/meshcloud/terraform-azure-unipipe/main/examples/standard-deployment-with-terraform-runner/outputs.tf > outputs.tf
+```
+
+Open the `main.tf` file and replace all '...' with proper values.
+
+Run `terraform init` and then `terraform apply`.
+
+## Create a hello world service
+
+Run `unipipe generate terraform-runner-hello-world` in the repository root.
+
+This will generate a set of files
+
+```
+├── README.md
+├── catalog.yml
+└── terraform
+    ├── <uuid matching the service definition id in the catalog.yml file>
+    │   ├── backend.tf
+    │   ├── main.tf
+    │   └── variables.tf
+    └── deployment
+        ├── README.md
+        ├── main.tf
+        ├── outputs.tf
+        └── terraform.tfstate
+```
+
+## Register the service broker in your marketplace and order a service instance.
+
+For meshStack, please consult the [meshcloud docs](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker).
+
+Then go on and order a service instance.
+
+
+
+
+
+
+
