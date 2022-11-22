@@ -79,4 +79,4 @@ The file pizza_receipe_<topping>.txt is the output of the terraform module.
 
 You have built your first service with unipipe + terraform.
 
-For a more advanced example, see the unipipe repository https://github.com/likvid-bank/networking-services
+For a more advanced example, see the unipipe repository [github.com/likvid-bank/networking-services](https://github.com/likvid-bank/networking-services)
