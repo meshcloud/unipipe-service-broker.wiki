@@ -12,6 +12,13 @@ You want to build your first service using unipipe + terraform.
 
 ## Deploying on Azure
 
+Clone your empty git repository.
+
+```sh
+git clone git@<github/gitlab/azuredevops>.com:<your-organization>/pizza-receipe-services.git
+cd pizza-receipe-services
+```
+
 We are going to use the [terraform-azure-unipipe](https://github.com/meshcloud/terraform-azure-unipipe) module for deployment.
 
 Copy the files in the `examples/standard-deployment-with-terraform-runner` folder into your empty git repository under `terraform/deployment`
