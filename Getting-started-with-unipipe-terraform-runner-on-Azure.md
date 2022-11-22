@@ -67,15 +67,16 @@ instances
     │       ├── backend.tf
     │       ├── binding.yml
     │       ├── module.tf.json
-    │       ├── pizza_receipe_Funghi.txt
+    │       ├── pizza_receipe_<topping>.txt
     │       └── status.yml
     ├── instance.yml
     └── status.yml
 ```
 
+## That's it
 
+The file pizza_receipe_<topping>.txt is the output of the terraform module. 
 
+You have built your first service with unipipe + terraform.
 
-
-
-
+For a more advanced example, see the unipipe repository https://github.com/likvid-bank/networking-services
