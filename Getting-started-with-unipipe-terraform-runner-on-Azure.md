@@ -62,7 +62,7 @@ This will generate a set of files
 
 ## Register the service broker in your marketplace and order a service instance.
 
-If you are using meshStack as a marketplace, please consult the [meshcloud docs](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker).
+The documentation for meshStack marketplace is available in the [meshcloud public docs](https://docs.meshcloud.io/docs/meshstack.meshmarketplace.development.html#register-your-service-broker).
 
 After you have ordered a service instance, the hello-world-service will apply the terraform module in the service binding folder. The result will look like this:
 
