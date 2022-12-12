@@ -18,26 +18,12 @@ curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/m
 curl -sf -L https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.sh | sh
 ```
 
-Alternatively, if you are using brew package manager:
-
-```
-brew tap meshcloud/unipipe && brew install unipipe
-```
-
-_How to fix `unipipe cannot be opened because it is from an unidentified developer` issue_
-
-Locate your `unipipe` application file and press with your right mouse click on it. Select `Open` in the pop-up list. Confirm that you `Do you trust this developer` by clicking the `Yes` button. [Apple Documentation on this issue](https://support.apple.com/en-gb/guide/mac-help/mh40616/mac).
-
-
 **Windows**
-
-Simply copy the content of `cli/install.ps1` and run it in your PowerShell console.
 
 ```powershell
 Invoke-WebRequest -Uri https://raw.githubusercontent.com/meshcloud/unipipe-service-broker/master/cli/install.ps1 -OutFile install.ps1
 .\install.ps1
 ```
-
 
 ## Install Unipipe CLI with Deno
 
