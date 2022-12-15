@@ -5,7 +5,7 @@ You want to build your first service using unipipe + terraform.
 # Prerequesites
 
 * write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
-* unipipe cli installed
+* unipipe cli, terraform, and az installed
 * contributor rights on an Azure subscription that should host the service-broker and terraform-runner containers
 
 # Steps
