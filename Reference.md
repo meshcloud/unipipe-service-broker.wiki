@@ -202,10 +202,15 @@ OpenSSH encoded keys starting with
 used. There is an [open issue about supporting openssh formatted keys](https://github.com/meshcloud/unipipe-service-broker/issues/67).
 
 Here is how to generate a valid SSH key manually
-
+Bash:
 ```sh
 ssh-keygen -t ecdsa -b 384 -m pem -f unipipe-ssh -P ""
 tr '\n' ' ' < unipipe-ssh
+```
+Powershell:
+```powershell
+ssh-keygen -t ecdsa -b 384 -m pem -f unipipe-ssh -P ""
+((Get-Content unipipe-ssh) -join " ")
 ```
 
 
