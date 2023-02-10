@@ -1,8 +1,10 @@
-# Who this tutorial is for
+# Introduction
+
+## Who this tutorial is for
 
 You want to build your first service using unipipe + terraform.
 
-# What will be build?
+## What will be build?
 
 A service that can be integrated with the meshStack marketplace. For that we will deploy two containers in Azure.
 
@@ -25,7 +27,7 @@ Git Repository  ->> Service Broker: Read status.yml file
 Service Broker ->> Marketplace: Show status to user
 ```
 
-# Prerequesites
+## Prerequesites
 
 * write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
 * unipipe cli, terraform, and az installed
