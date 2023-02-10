@@ -2,6 +2,13 @@
 
 This tutorial is for you if want to build your first service using unipipe + terraform.
 
+## Prerequesites
+
+* write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
+* unipipe cli, terraform, and az installed
+* contributor rights on an Azure subscription that should host the service-broker and terraform-runner containers
+* rights to create an Azure AD Application with a Service Principal
+
 ## What will be build?
 
 We will build a service and integrate it with the meshStack marketplace. Our architecture includes two containers in Azure: one called `Service Broker` and one called `Terraform Runner`.
@@ -24,13 +31,6 @@ Terraform Runner ->> Git Repository: Write status.yml file
 Git Repository  ->> Service Broker: Read status.yml file
 Service Broker ->> Marketplace: Show status to user
 ```
-
-## Prerequesites
-
-* write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
-* unipipe cli, terraform, and az installed
-* contributor rights on an Azure subscription that should host the service-broker and terraform-runner containers
-* rights to create an Azure AD Application with a Service Principal
 
 # Steps
 
