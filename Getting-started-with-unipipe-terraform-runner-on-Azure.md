@@ -1,8 +1,6 @@
 # Introduction
 
-## Who this tutorial is for
-
-You want to build your first service using unipipe + terraform.
+This tutorial is for you if want to build your first service using unipipe + terraform.
 
 ## What will be build?
 
