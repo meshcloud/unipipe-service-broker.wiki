@@ -9,7 +9,7 @@ This tutorial is for you if want to build your first service using unipipe + ter
 * contributor rights on an Azure subscription that should host the service-broker and terraform-runner containers
 * rights to create an Azure AD Application with a Service Principal
 
-## Target picture
+## What we will build
 
 We will build a service and integrate it with the meshStack marketplace. Our architecture includes two containers in Azure: one called `Service Broker` and one called `Terraform Runner`.
 
