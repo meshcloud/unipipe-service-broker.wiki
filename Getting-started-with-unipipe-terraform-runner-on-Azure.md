@@ -4,7 +4,7 @@ This tutorial is for you if want to build your first service using unipipe + ter
 
 ## What will be build?
 
-A service that can be integrated with the meshStack marketplace. For that we will deploy two containers in Azure.
+We will build a service and integrate it with the meshStack marketplace. Our architecture includes two containers in Azure: one called `Service Broker` and one called `Terraform Runner`.
 
 This is how things will fit together at the end:
 
