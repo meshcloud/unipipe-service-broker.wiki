@@ -2,6 +2,31 @@
 
 You want to build your first service using unipipe + terraform.
 
+# What will be build?
+
+A service that can be integrated with the meshStack marketplace.
+
+For that we will deploy two containers in Azure.
+
+This is how things will fit together at the end:
+
+```mermaid
+sequenceDiagram
+participant Marketplace
+participant Service Broker
+participant Git Repository
+participant Terraform Runner
+participant Azure
+
+Marketplace->>Service Broker: User orders a pizza receipe instance
+Service Broker->>Git Repository: Store order as instance.yml and binding.yml files
+Git Repository->>Terraform Runner: Read instance.yml and binding.yml files
+Terraform Runner->>Azure: Create Pizza Receipe by applying terraform
+Terraform Runner ->> Git Repository: Write status.yml file
+Git Repository  ->> Service Broker: Read status.yml file
+Service Broker ->> Marketplace: Show status to user
+```
+
 # Prerequesites
 
 * write permissions on an empty git repository that supports SSH access; this tutorial will work with a GitHub repository
