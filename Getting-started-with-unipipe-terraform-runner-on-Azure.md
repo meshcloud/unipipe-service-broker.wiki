@@ -4,9 +4,7 @@ You want to build your first service using unipipe + terraform.
 
 # What will be build?
 
-A service that can be integrated with the meshStack marketplace.
-
-For that we will deploy two containers in Azure.
+A service that can be integrated with the meshStack marketplace. For that we will deploy two containers in Azure.
 
 This is how things will fit together at the end:
 
