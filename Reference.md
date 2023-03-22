@@ -172,7 +172,7 @@ UniPipe service broker reads the following environment variables.
 - `GIT_REMOTE_BRANCH`: The used branch of the remote Git repository
 - `GIT_LOCAL_PATH`: The path where the local Git Repo shall be created/used.
   Defaults to tmp/git
-- `GIT_SSH_KEY`: If you want to use SSH, this is the PEM encoded RSA SSH key to
+- `GIT_SSH_KEY`: If you want to use SSH, this is the PEM encoded SSH key to
   be used for accessing the remote repo. Linebreaks must be replaced with
   spaces.
 - `GIT_USERNAME`: If you use HTTPS to access the git repo, define the HTTPS
@@ -186,20 +186,21 @@ UniPipe service broker reads the following environment variables.
 
 ## Details on `GIT_SSH_KEY`
 
-The expected format for the `GIT_SSH_KEY` variable looks like this:
+We use an ECDSA key in the example below. You could also use an RSA key instead.
+The expected format for the `GIT_SSH_KEY` variable for an ECDSA key looks like this:
 
 ```text
-GIT_SSH_KEY=-----BEGIN RSA PRIVATE KEY----- Hgiud8z89ijiojdobdikdosaa+hnjk789hdsanlklmladlsagasHOHAo7869+bcG x9tD2aI3...ysKQfmAnDBdG4= -----END RSA PRIVATE KEY-----
+GIT_SSH_KEY=-----BEGIN EC PRIVATE KEY----- MIGkAgEBBD....6TcH0pY/T/Yw= -----END EC PRIVATE KEY----- 
 ```
 
-There is a space `` between `-----BEGIN RSA PRIVATE KEY-----` and
-the key as well as between the key and `----END RSA PRIVATE KEY-----`. If you
+There is a space `` between `-----BEGIN EC PRIVATE KEY-----` and
+the key as well as between the key and `----END EC PRIVATE KEY-----`. If you
 omit these spaces unipipe will not be able to read the private key. Please also
-note that the RSA key is PEM encoded and therefore starts with
-`-----BEGIN RSA PRIVATE KEY-----`. 
+note that the SSH key is PEM encoded and therefore starts with
+`-----BEGIN EC PRIVATE KEY-----`. 
 OpenSSH encoded keys starting with
 `-----BEGIN OPENSSH PRIVATE KEY-----` must be converted to PEM before being
-used. There is an [open issue about supporting openssh formatted keys](https://github.com/meshcloud/unipipe-service-broker/issues/67).
+used. There is an [open issue about supporting OpenSSH formatted keys](https://github.com/meshcloud/unipipe-service-broker/issues/67).
 
 Here is how to generate a valid SSH key manually
 Bash:
@@ -212,7 +213,6 @@ Powershell:
 ssh-keygen -t ecdsa -b 384 -m pem -f unipipe-ssh -P ""
 ((Get-Content unipipe-ssh) -join " ")
 ```
-
 
 # Metrics Reference
 
