@@ -34,21 +34,24 @@ deno install --unstable --allow-read --allow-write --allow-env --allow-net --all
 ```
 
 # How to upgrade Unipipe CLI
+
 Use the built-in `unipipe upgrade` command to switch to a particular official version of the cli.
 
 # 🚢 How to deploy UniPipe Service Broker
 
 Given that UniPipe Service Broker is simply a docker container that can run anywhere, there are many different ways to deploy it.
 
-The recommended method is using terraform scripts created by unipipe generate. This is currently supported for:
+## Deploy UniPipe Service Broker with Terraform
+
+The recommended method is using terraform scripts created by `unipipe generate`. This is currently supported for:
+
 - [Azure](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
 - [GCP](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#deploy-unipipe-service-broker-with-terraform)
-
-## Deploy UniPipe Service Broker with Terraform
 
 > You'll need unipipe cli installed to follow the instructions in this How-To guide. [🕹️ How to install unipipe cli](https://github.com/meshcloud/unipipe-service-broker/wiki/How-To-Guides#%EF%B8%8F-how-to-install-unipipe-cli)
 
 Use `unipipe` cli to generate a deployment.
+
 ```sh
 # If you want to deploy on Azure run
 unipipe generate unipipe-service-broker-deployment --deployment aci_tf --destination .
@@ -59,11 +62,14 @@ unipipe generate unipipe-service-broker-deployment --deployment gcp_cloudrun_tf 
 Open the resulting file and `follow the instructions` at the top.
 
 When you are done, apply the Terraform template.
+
 ```sh
 terraform apply
 ```
+
 The terraform output contains an SSH public key. The Service Broker uses the SSH key to access the git instance repository.
 Grant write access on the git instance repository to this SSH key.
+
 - For a git repository hosted on GitHub, add the SSH key as a "Deploy Key". Follow the [official GitHub Docs](https://docs.github.com/en/developers/overview/managing-deploy-keys#setup-2) for this.
 - For a git repository hosted on GitLab, add the SSH key as a "Deploy Key". Follow the [official GitLab Docs](https://docs.gitlab.com/ee/user/project/deploy_keys/#how-to-enable-deploy-keys) for this.
 - For a git repository hosted on a different platform, consult the documentation of the platform provider.
@@ -233,7 +239,7 @@ properties:
       - port: 443
         protocol: TCP
       resources:
-        requests:                 # you can sepc the container resource according your need
+        requests:                 # adjust container resources according to your needs
           cpu: 1.0
           memoryInGB: 1.5
       volumeMounts:
@@ -249,7 +255,7 @@ properties:
       ports:
         - port: 8075
           protocol: TCP
-      resources:                  # you can sepc the container resource according your need
+      resources:                 # adjust container resources according to your needs
         requests:
           cpu: 1.0
           memoryInGB: 1.5
